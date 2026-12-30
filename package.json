@@ -1,0 +1,73 @@
+{
+  "name": "vitreum-browser",
+  "version": "2.0.0",
+  "description": "Vitreum Ultimate Custom Browser",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.3.1",
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "electron": "^45.1.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.vitreum.browser",
+    "productName": "Vitreum Browser",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "stealth.js",
+      "index.html",
+      "package.json",
+      "build/icon.png",
+      "vitreum-ultimate-wallpaper.png"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "shortcutName": "Vitreum Browser",
+      "deleteAppDataOnUninstall": false,
+      "language": "1049",
+      "artifactName": "Vitreum-Browser-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "zemanoit026-png",
+        "repo": "vitreum-browser"
+      }
+    ]
+  },
+  "author": "Vitreum"
+}

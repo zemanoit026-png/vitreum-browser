@@ -1,0 +1,8 @@
+Vitreum Ultimate Browser 2.0.0 — search navigation patch
+
+Changes:
+- Search-result links marked target=_blank or target=_new are redirected into the
+  current Vitreum tab, avoiding popup denial in embedded webviews.
+- Missing optional stealth.js is no longer assigned as a webview preload.
+
+Rebuild using the included build.bat. Back up the previous folder first.
